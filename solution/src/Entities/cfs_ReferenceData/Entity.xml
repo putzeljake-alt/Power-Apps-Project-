@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity>
+  <Name LocalizedName="Reference Data" OriginalName="Reference Data">cfs_ReferenceData</Name>
+  <EntityInfo>
+    <entity Name="cfs_ReferenceData">
+      <LocalizedNames>
+        <LocalizedName description="Reference Data" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Reference Data" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Extensible lookup values shared across record columns." languagecode="1033" />
+      </Descriptions>
+      <attributes>
+    <attribute PhysicalName="cfs_ReferenceDataId">
+      <Type>primarykey</Type>
+      <Name>cfs_referencedataid</Name>
+      <LogicalName>cfs_referencedataid</LogicalName>
+      <RequiredLevel>systemrequired</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>0</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>1</IsCustomField>
+      <IsAuditEnabled>0</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>0</IsCustomizable>
+      <IsRenameable>0</IsRenameable>
+      <CanModifySearchSettings>1</CanModifySearchSettings>
+      <CanModifyRequirementLevelSettings>0</CanModifyRequirementLevelSettings>
+      <CanModifyAdditionalSettings>1</CanModifyAdditionalSettings>
+      <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+      <IsSortableEnabled>0</IsSortableEnabled>
+      <IsDataSourceSecret>0</IsDataSourceSecret>
+      <AutoNumberFormat />
+      <IsSearchable>0</IsSearchable>
+      <IsFilterable>0</IsFilterable>
+      <IsRetrievable>0</IsRetrievable>
+      <IsLocalizable>0</IsLocalizable>
+      <displaynames>
+        <displayname description="Reference Data" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Unique identifier for entity instances." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="CreatedOn">
+      <Type>datetime</Type>
+      <Name>createdon</Name>
+      <LogicalName>createdon</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid|ValidForForm</DisplayMask>
+      <ImeMode>inactive</ImeMode>
+      <ValidForUpdateApi>0</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>0</IsCustomField>
+      <IsAuditEnabled>0</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <Format>datetime</Format>
+      <Behavior>1</Behavior>
+      <displaynames>
+        <displayname description="Created On" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Date and time when the record was created." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="ModifiedOn">
+      <Type>datetime</Type>
+      <Name>modifiedon</Name>
+      <LogicalName>modifiedon</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid|ValidForForm</DisplayMask>
+      <ImeMode>inactive</ImeMode>
+      <ValidForUpdateApi>0</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>0</IsCustomField>
+      <IsAuditEnabled>0</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <Format>datetime</Format>
+      <Behavior>1</Behavior>
+      <displaynames>
+        <displayname description="Modified On" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Date and time when the record was modified." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="CreatedBy">
+      <Type>lookup</Type>
+      <Name>createdby</Name>
+      <LogicalName>createdby</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid|ValidForForm</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>0</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>0</ValidForCreateApi>
+      <IsCustomField>0</IsCustomField>
+      <IsAuditEnabled>0</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <LookupStyle>single</LookupStyle>
+      <LookupTypes />
+      <displaynames>
+        <displayname description="Created By" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Unique identifier of the user who created the record." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="ModifiedBy">
+      <Type>lookup</Type>
+      <Name>modifiedby</Name>
+      <LogicalName>modifiedby</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid|ValidForForm</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>0</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>0</ValidForCreateApi>
+      <IsCustomField>0</IsCustomField>
+      <IsAuditEnabled>0</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <LookupStyle>single</LookupStyle>
+      <LookupTypes />
+      <displaynames>
+        <displayname description="Modified By" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Unique identifier of the user who modified the record." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="OwnerId">
+      <Type>owner</Type>
+      <Name>ownerid</Name>
+      <LogicalName>ownerid</LogicalName>
+      <RequiredLevel>systemrequired</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid|ValidForForm</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>1</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>0</IsCustomField>
+      <IsAuditEnabled>0</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <LookupStyle>owner</LookupStyle>
+      <LookupTypes />
+      <displaynames>
+        <displayname description="Owner" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Owner Id" languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="statecode">
+      <Type>state</Type>
+      <Name>statecode</Name>
+      <LogicalName>statecode</LogicalName>
+      <RequiredLevel>systemrequired</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid|ValidForForm</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>1</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>0</ValidForCreateApi>
+      <IsCustomField>0</IsCustomField>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <optionset Name="cfs_referencedata_statecode">
+        <OptionSetType>state</OptionSetType>
+        <IsGlobal>0</IsGlobal>
+        <IsCustomizable>0</IsCustomizable>
+        <IntroducedVersion>1.0.0.0</IntroducedVersion>
+        <displaynames>
+          <displayname description="Status" languagecode="1033" />
+        </displaynames>
+        <options>
+          <option value="0" ExternalValue="Active" DefaultStatus="1" Color="">
+            <labels><label description="Active" languagecode="1033" /></labels>
+          </option>
+          <option value="1" ExternalValue="Inactive" DefaultStatus="2" Color="">
+            <labels><label description="Inactive" languagecode="1033" /></labels>
+          </option>
+        </options>
+      </optionset>
+      <displaynames>
+        <displayname description="Status" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Status of the record." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="statuscode">
+      <Type>status</Type>
+      <Name>statuscode</Name>
+      <LogicalName>statuscode</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForGrid|ValidForForm</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>1</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>0</IsCustomField>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <optionset Name="cfs_referencedata_statuscode">
+        <OptionSetType>status</OptionSetType>
+        <IsGlobal>0</IsGlobal>
+        <IsCustomizable>1</IsCustomizable>
+        <IntroducedVersion>1.0.0.0</IntroducedVersion>
+        <displaynames>
+          <displayname description="Status Reason" languagecode="1033" />
+        </displaynames>
+        <options>
+          <option value="1" ExternalValue="" Color="" state="0">
+            <labels><label description="Active" languagecode="1033" /></labels>
+          </option>
+          <option value="2" ExternalValue="" Color="" state="1">
+            <labels><label description="Inactive" languagecode="1033" /></labels>
+          </option>
+        </options>
+      </optionset>
+      <displaynames>
+        <displayname description="Status Reason" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Reason for the status of the record." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="cfs_name">
+      <Type>nvarchar</Type>
+      <Name>cfs_name</Name>
+      <LogicalName>cfs_name</LogicalName>
+      <RequiredLevel>systemrequired</RequiredLevel>
+      <DisplayMask>PrimaryName|ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>1</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>1</IsCustomField>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <CanModifySearchSettings>1</CanModifySearchSettings>
+      <CanModifyRequirementLevelSettings>1</CanModifyRequirementLevelSettings>
+      <CanModifyAdditionalSettings>1</CanModifyAdditionalSettings>
+      <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+      <IsSortableEnabled>0</IsSortableEnabled>
+      <IsDataSourceSecret>0</IsDataSourceSecret>
+      <AutoNumberFormat />
+      <IsSearchable>0</IsSearchable>
+      <IsFilterable>0</IsFilterable>
+      <IsRetrievable>0</IsRetrievable>
+      <IsLocalizable>0</IsLocalizable>
+      <Length>200</Length>
+      <MaxLength>200</MaxLength>
+      <Format>text</Format>
+      <displaynames>
+        <displayname description="Reference Name" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Display value shown in lookups." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="cfs_group">
+      <Type>nvarchar</Type>
+      <Name>cfs_group</Name>
+      <LogicalName>cfs_group</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>1</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>1</IsCustomField>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <CanModifySearchSettings>1</CanModifySearchSettings>
+      <CanModifyRequirementLevelSettings>1</CanModifyRequirementLevelSettings>
+      <CanModifyAdditionalSettings>1</CanModifyAdditionalSettings>
+      <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+      <IsSortableEnabled>0</IsSortableEnabled>
+      <IsDataSourceSecret>0</IsDataSourceSecret>
+      <AutoNumberFormat />
+      <IsSearchable>0</IsSearchable>
+      <IsFilterable>0</IsFilterable>
+      <IsRetrievable>0</IsRetrievable>
+      <IsLocalizable>0</IsLocalizable>
+      <Length>100</Length>
+      <MaxLength>100</MaxLength>
+      <Format>text</Format>
+      <displaynames>
+        <displayname description="Group" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Groups reference values so one table serves many lookups." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="cfs_sortorder">
+      <Type>int</Type>
+      <Name>cfs_sortorder</Name>
+      <LogicalName>cfs_sortorder</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>1</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>1</IsCustomField>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <CanModifySearchSettings>1</CanModifySearchSettings>
+      <CanModifyRequirementLevelSettings>1</CanModifyRequirementLevelSettings>
+      <CanModifyAdditionalSettings>1</CanModifyAdditionalSettings>
+      <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+      <IsSortableEnabled>0</IsSortableEnabled>
+      <IsDataSourceSecret>0</IsDataSourceSecret>
+      <AutoNumberFormat />
+      <IsSearchable>0</IsSearchable>
+      <IsFilterable>0</IsFilterable>
+      <IsRetrievable>0</IsRetrievable>
+      <IsLocalizable>0</IsLocalizable>
+      <MinValue>-2147483648</MinValue>
+      <MaxValue>2147483647</MaxValue>
+      <Format>none</Format>
+      <displaynames>
+        <displayname description="Sort Order" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Ordering inside a group." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+    <attribute PhysicalName="cfs_isactive">
+      <Type>bit</Type>
+      <Name>cfs_isactive</Name>
+      <LogicalName>cfs_isactive</LogicalName>
+      <RequiredLevel>none</RequiredLevel>
+      <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+      <ImeMode>auto</ImeMode>
+      <ValidForUpdateApi>1</ValidForUpdateApi>
+      <ValidForReadApi>1</ValidForReadApi>
+      <ValidForCreateApi>1</ValidForCreateApi>
+      <IsCustomField>1</IsCustomField>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsSecured>0</IsSecured>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <IsCustomizable>1</IsCustomizable>
+      <IsRenameable>1</IsRenameable>
+      <CanModifySearchSettings>1</CanModifySearchSettings>
+      <CanModifyRequirementLevelSettings>1</CanModifyRequirementLevelSettings>
+      <CanModifyAdditionalSettings>1</CanModifyAdditionalSettings>
+      <IsGlobalFilterEnabled>0</IsGlobalFilterEnabled>
+      <IsSortableEnabled>0</IsSortableEnabled>
+      <IsDataSourceSecret>0</IsDataSourceSecret>
+      <AutoNumberFormat />
+      <IsSearchable>0</IsSearchable>
+      <IsFilterable>0</IsFilterable>
+      <IsRetrievable>0</IsRetrievable>
+      <IsLocalizable>0</IsLocalizable>
+      <optionset Name="cfs_isactive">
+        <OptionSetType>bit</OptionSetType>
+        <IsGlobal>0</IsGlobal>
+        <IsCustomizable>1</IsCustomizable>
+        <IntroducedVersion>1.0.0.0</IntroducedVersion>
+        <displaynames>
+          <displayname description="Is Active" languagecode="1033" />
+        </displaynames>
+        <options>
+          <option value="0">
+            <labels><label description="No" languagecode="1033" /></labels>
+          </option>
+          <option value="1">
+            <labels><label description="Yes" languagecode="1033" /></labels>
+          </option>
+        </options>
+      </optionset>
+      <DefaultValue>0</DefaultValue>
+      <displaynames>
+        <displayname description="Is Active" languagecode="1033" />
+      </displaynames>
+      <Descriptions>
+        <Description description="Inactive values are hidden from pickers." languagecode="1033" />
+      </Descriptions>
+    </attribute>
+      </attributes>
+      <EntitySetName>cfs_referencedatas</EntitySetName>
+      <IsDuplicateCheckSupported>1</IsDuplicateCheckSupported>
+      <IsBusinessProcessEnabled>0</IsBusinessProcessEnabled>
+      <IsRenameable>1</IsRenameable>
+      <IsCustomizable>1</IsCustomizable>
+      <IsMappable>1</IsMappable>
+      <IsCustomEntity>1</IsCustomEntity>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsRetrieveAuditEnabled>0</IsRetrieveAuditEnabled>
+      <IsRetrieveMultipleAuditEnabled>0</IsRetrieveMultipleAuditEnabled>
+      <IsDocumentManagementEnabled>0</IsDocumentManagementEnabled>
+      <IsConnectionsEnabled>0</IsConnectionsEnabled>
+      <IsActivityParty>0</IsActivityParty>
+      <IsQuickCreateEnabled>1</IsQuickCreateEnabled>
+      <IsVisibleInMobile>1</IsVisibleInMobile>
+      <IsVisibleInMobileClient>1</IsVisibleInMobileClient>
+      <IsReadOnlyInMobileClient>0</IsReadOnlyInMobileClient>
+      <IsOfflineInMobileClient>0</IsOfflineInMobileClient>
+      <IsMailMergeEnabled>0</IsMailMergeEnabled>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>cfs_name</PrimaryNameAttribute>
+      <PrimaryKeyAttribute>cfs_referencedataid</PrimaryKeyAttribute>
+      <IntroducedVersion>1.0.0.0</IntroducedVersion>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsOptimisticConcurrencyEnabled>1</IsOptimisticConcurrencyEnabled>
+      <EnforceStateTransitions>0</EnforceStateTransitions>
+      <IsInteractionCentricEnabled>0</IsInteractionCentricEnabled>
+      <SyncToExternalSearchIndex>0</SyncToExternalSearchIndex>
+      <IconVectorName>/cfs_referenceicon.svg</IconVectorName>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{a612c3fa-9343-50cb-9867-5e39b000ee67}</formid>
+        <IntroducedVersion>1.0.0.0</IntroducedVersion>
+        <FormPresentation>1</FormPresentation>
+        <FormActivationState>1</FormActivationState>
+        <form>
+          <tabs>
+            <tab name="general" verticallayout="true" id="{3eeb61bf-50a9-5706-b9f9-eaabea2be17f}" IsUserDefined="0" showlabel="false">
+              <labels>
+                <label description="General" languagecode="1033" />
+              </labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="general_section" showlabel="false" showbar="false" IsUserDefined="0" id="{f95dd4c7-3226-5f50-994e-eb5424dbde18}" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                      <labels>
+                        <label description="General" languagecode="1033" />
+                      </labels>
+                      <rows>
+                        <row>
+                          <cell id="{ec795160-1f5c-5647-8e2d-ed4bf98816c8}" showlabel="true">
+                            <labels><label description="Reference Name" languagecode="1033" /></labels>
+                            <control id="cfs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cfs_name" disabled="false" />
+                          </cell>
+                        </row>
+                        <row>
+                          <cell id="{7cd45140-3086-51d1-9d2d-59b2d572dbfa}" showlabel="true">
+                            <labels><label description="Group" languagecode="1033" /></labels>
+                            <control id="cfs_group" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cfs_group" disabled="false" />
+                          </cell>
+                        </row>
+                        <row>
+                          <cell id="{5596aecb-4dc0-5806-91d1-0f0123bb8c52}" showlabel="true">
+                            <labels><label description="Sort Order" languagecode="1033" /></labels>
+                            <control id="cfs_sortorder" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cfs_sortorder" disabled="false" />
+                          </cell>
+                        </row>
+                        <row>
+                          <cell id="{4a908281-e377-5111-893d-d88ffebd070d}" showlabel="true">
+                            <labels><label description="Is Active" languagecode="1033" /></labels>
+                            <control id="cfs_isactive" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cfs_isactive" disabled="false" />
+                          </cell>
+                        </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+        <IsCustomizable>1</IsCustomizable>
+        <CanBeDeleted>1</CanBeDeleted>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <IsCustomizable>1</IsCustomizable>
+        <CanBeDeleted>1</CanBeDeleted>
+        <isquickfindquery>0</isquickfindquery>
+        <isprivate>0</isprivate>
+        <isdefault>1</isdefault>
+        <returnedtypecode>cfs_ReferenceData</returnedtypecode>
+        <savedqueryid>{bca9320f-07fd-5b83-8d15-62fe36263fb0}</savedqueryid>
+        <layoutxml>
+          <grid name="resultset" object="1" jump="cfs_name" select="1" icon="1" preview="1">
+            <row name="result" id="cfs_referencedataid">
+              <cell name="cfs_name" width="150" />
+              <cell name="cfs_group" width="150" />
+              <cell name="cfs_sortorder" width="150" />
+              <cell name="cfs_isactive" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <querytype>0</querytype>
+        <fetchxml>
+          <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+            <entity name="cfs_referencedata">
+              <attribute name="cfs_name" />
+              <attribute name="cfs_group" />
+              <attribute name="cfs_sortorder" />
+              <attribute name="cfs_isactive" />
+              <attribute name="cfs_referencedataid" />
+              <order attribute="cfs_name" descending="false" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+        <LocalizedNames>
+          <LocalizedName description="Active Reference Data" languagecode="1033" />
+        </LocalizedNames>
+        <Descriptions>
+          <Description description="Active Reference Data view generated by the starter template." languagecode="1033" />
+        </Descriptions>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

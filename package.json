@@ -1,0 +1,17 @@
+{
+  "name": "powerapps-starter-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Configuration-driven Power Apps starter template: Dataverse solution, unpacked canvas app, two PCF controls and a data-driven cloud flow.",
+  "scripts": {
+    "install:all": "npm --prefix pcf/dynamic-form ci && npm --prefix pcf/configurable-dashboard ci",
+    "build:pcf": "npm --prefix pcf/dynamic-form run build && npm --prefix pcf/configurable-dashboard run build",
+    "lint": "npm --prefix pcf/dynamic-form run lint && npm --prefix pcf/configurable-dashboard run lint",
+    "canvas:pack": "node tools/build.js canvas:pack",
+    "canvas:unpack": "node tools/build.js canvas:unpack",
+    "flow:stage": "node tools/build.js flow:stage",
+    "solution:pack": "node tools/build.js solution:pack",
+    "build": "node tools/build.js build",
+    "clean": "node tools/build.js clean"
+  }
+}

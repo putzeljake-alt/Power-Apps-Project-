@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Display names shown to makers in the property pane. ADD NEW PROPERTY LABEL HERE. -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DynamicFormRenderer_Display" xml:space="preserve">
+    <value>Dynamic Form Renderer</value>
+  </data>
+  <data name="DynamicFormRenderer_Desc" xml:space="preserve">
+    <value>Renders a data entry form from a JSON schema stored in the App Configuration table.</value>
+  </data>
+  <data name="ValuesJson_Display" xml:space="preserve">
+    <value>Values (JSON)</value>
+  </data>
+  <data name="ValuesJson_Desc" xml:space="preserve">
+    <value>JSON object of field values. Set it to load a record for editing; read it to save.</value>
+  </data>
+  <data name="SchemaJson_Display" xml:space="preserve">
+    <value>Form schema (JSON)</value>
+  </data>
+  <data name="SchemaJson_Desc" xml:space="preserve">
+    <value>FormSchema JSON document describing the fields to render.</value>
+  </data>
+  <data name="OverridesJson_Display" xml:space="preserve">
+    <value>Field overrides (JSON)</value>
+  </data>
+  <data name="OverridesJson_Desc" xml:space="preserve">
+    <value>Optional per-field label, visibility and requiredness overrides.</value>
+  </data>
+  <data name="OptionsJson_Display" xml:space="preserve">
+    <value>Choice options (JSON)</value>
+  </data>
+  <data name="OptionsJson_Desc" xml:space="preserve">
+    <value>Choice and lookup options keyed by logical name.</value>
+  </data>
+  <data name="ColumnsPerRow_Display" xml:space="preserve">
+    <value>Columns per row</value>
+  </data>
+  <data name="ColumnsPerRow_Desc" xml:space="preserve">
+    <value>Number of grid columns (1-4).</value>
+  </data>
+  <data name="ReadOnlyMode_Display" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+  <data name="ReadOnlyMode_Desc" xml:space="preserve">
+    <value>Disables every input when true.</value>
+  </data>
+  <data name="ShowValidationSummary_Display" xml:space="preserve">
+    <value>Show validation summary</value>
+  </data>
+  <data name="ShowValidationSummary_Desc" xml:space="preserve">
+    <value>Shows a summary message bar listing all validation errors.</value>
+  </data>
+  <data name="IsValid_Display" xml:space="preserve">
+    <value>Is valid</value>
+  </data>
+  <data name="IsValid_Desc" xml:space="preserve">
+    <value>True when the configuration parsed and every visible field passes validation.</value>
+  </data>
+  <data name="ValidationErrors_Display" xml:space="preserve">
+    <value>Validation errors (JSON)</value>
+  </data>
+  <data name="ValidationErrors_Desc" xml:space="preserve">
+    <value>Array of { logicalName, label, message } for the current values.</value>
+  </data>
+  <data name="ConfigError_Display" xml:space="preserve">
+    <value>Configuration error</value>
+  </data>
+  <data name="ConfigError_Desc" xml:space="preserve">
+    <value>Non-empty when the supplied JSON configuration is malformed.</value>
+  </data>
+</root>

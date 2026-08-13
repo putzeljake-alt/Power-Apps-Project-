@@ -1,0 +1,21 @@
+{
+  "name": "Open records by status",
+  "chartType": "column",
+  "groupBy": "cfs_status",
+  "aggregate": {
+    "op": "count"
+  },
+  "filters": [
+    {
+      "field": "cfs_status",
+      "operator": "ne",
+      "value": "Complete"
+    }
+  ],
+  "sort": {
+    "by": "value",
+    "direction": "desc"
+  },
+  "topN": 10,
+  "showValues": true
+}

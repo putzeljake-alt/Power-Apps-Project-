@@ -1,0 +1,180 @@
+DashboardScreen As screen:
+    Fill: =RGBA(250, 250, 250, 1)
+    OnVisible: |
+        =// Dashboard screen. The user picks one of the ViewDefinition configuration rows; grouping,
+        // aggregation and chart type all come from that JSON, never from this screen.
+        Set(gblSelectedView, Coalesce(gblSelectedView, First(colViewConfig)));
+        Set(gblViewJson, Coalesce(gblSelectedView.cfs_value, "{}"));
+        Set(gblView, ParseJSON(gblViewJson));
+        Set(gblGroupByField, Text(gblView.groupBy));
+        Set(gblAggregateOp, Coalesce(Text(gblView.aggregate.op), "count"));
+        Set(gblAggregateField, Text(gblView.aggregate.field));
+        ClearCollect(
+            colDashboardPoints,
+            ForAll(
+                Distinct(
+                    Records,
+                    Switch(
+                        gblGroupByField,
+                        "cfs_status", Text(cfs_status),
+                        "cfs_priority", Text(cfs_priority),
+                        "cfs_externalid", cfs_externalid,
+                        cfs_name
+                    )
+                ) As grp,
+                {
+                    Label: grp.Value,
+                    Value: Switch(
+                        gblAggregateOp,
+                        "count",
+                            CountRows(
+                                Filter(
+                                    Records,
+                                    Switch(
+                                        gblGroupByField,
+                                        "cfs_status", Text(cfs_status),
+                                        "cfs_priority", Text(cfs_priority),
+                                        "cfs_externalid", cfs_externalid,
+                                        cfs_name
+                                    ) = grp.Value
+                                )
+                            ),
+                        "sum",
+                            Sum(
+                                Filter(
+                                    Records,
+                                    Switch(
+                                        gblGroupByField,
+                                        "cfs_status", Text(cfs_status),
+                                        "cfs_priority", Text(cfs_priority),
+                                        "cfs_externalid", cfs_externalid,
+                                        cfs_name
+                                    ) = grp.Value
+                                ),
+                                cfs_amount
+                            ),
+                        "avg",
+                            Average(
+                                Filter(
+                                    Records,
+                                    Switch(
+                                        gblGroupByField,
+                                        "cfs_status", Text(cfs_status),
+                                        "cfs_priority", Text(cfs_priority),
+                                        "cfs_externalid", cfs_externalid,
+                                        cfs_name
+                                    ) = grp.Value
+                                ),
+                                cfs_amount
+                            ),
+                        0
+                    )
+                }
+            )
+        )
+    DashHeaderLabel As label:
+        Text: =ConfigLabel("Label.DashboardTitle", "Dashboard")
+        X: =0
+        Y: =0
+        Width: =Parent.Width
+        Height: =64
+        Size: =20
+        FontWeight: =FontWeight.Semibold
+        Fill: =RGBA(0, 120, 212, 1)
+        Color: =RGBA(255, 255, 255, 1)
+        PaddingLeft: =24
+    DashBackButton As button:
+        Text: =ConfigLabel("Label.Back", "Back")
+        OnSelect: =Navigate(ListScreen, ScreenTransition.UnCover)
+        X: =24
+        Y: =84
+        Width: =120
+        Height: =40
+    ViewDropdown As dropdown:
+        Items: =colViewConfig
+        Value: ="cfs_name"
+        OnChange: |
+            =Set(gblSelectedView, Self.Selected);
+            Set(gblViewJson, Coalesce(Self.Selected.cfs_value, "{}"));
+            Reset(Self);
+            Select(RefreshButton)
+        X: =168
+        Y: =84
+        Width: =320
+        Height: =40
+        Tooltip: =ConfigLabel("Label.View", "View definition")
+    RefreshButton As button:
+        Text: =ConfigLabel("Label.Refresh", "Apply view")
+        OnSelect: =Refresh(Records); Set(gblSelectedView, gblSelectedView)
+        X: =512
+        Y: =84
+        Width: =160
+        Height: =40
+    ConfigErrorLabel As label:
+        Text: |
+            =// Visible error state when the selected view definition is unusable.
+            If(
+                IsBlank(gblSelectedView),
+                ConfigLabel(
+                    "Label.NoView",
+                    "No ViewDefinition configuration row is active - add one to cfs_appconfig."
+                ),
+                IsBlank(Text(gblView.chartType)),
+                ConfigLabel("Label.BadView", "The selected view definition is missing chartType."),
+                ""
+            )
+        Visible: =IsBlank(gblSelectedView) || IsBlank(Text(gblView.chartType))
+        X: =24
+        Y: =144
+        Width: =Parent.Width - 48
+        Height: =40
+        Color: =RGBA(168, 0, 0, 1)
+        Size: =12
+    KpiValueLabel As label:
+        Text: =Text(Sum(colDashboardPoints, Value))
+        Visible: =Text(gblView.chartType) = "kpi"
+        X: =24
+        Y: =200
+        Width: =360
+        Height: =120
+        Size: =44
+        FontWeight: =FontWeight.Bold
+    KpiCaptionLabel As label:
+        Text: =Coalesce(Text(gblView.name), gblAggregateOp & " of " & gblAggregateField)
+        Visible: =Text(gblView.chartType) = "kpi"
+        X: =24
+        Y: =320
+        Width: =360
+        Height: =32
+        Size: =12
+        Color: =RGBA(96, 94, 92, 1)
+    ViewChart As barChart:
+        Items: =colDashboardPoints
+        Visible: =Text(gblView.chartType) in ["bar", "column", "line", "pie"]
+        X: =24
+        Y: =200
+        Width: =Parent.Width - 48
+        Height: =Parent.Height - 260
+        NumberOfSeries: =1
+        SeriesAxisMin: =0
+    PointGallery As gallery.galleryVertical:
+        Items: =colDashboardPoints
+        Visible: =Text(gblView.chartType) = "table"
+        X: =24
+        Y: =200
+        Width: =Parent.Width - 48
+        Height: =Parent.Height - 260
+        TemplateSize: =48
+        PointLabel As label:
+            Text: =ThisItem.Label
+            X: =0
+            Y: =0
+            Width: =360
+            Height: =40
+        PointValue As label:
+            Text: =Text(ThisItem.Value)
+            X: =380
+            Y: =0
+            Width: =200
+            Height: =40
+            Align: =Align.Right

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Environment variable definition. Values are supplied per environment at import time
+     (pac solution import with a settings file) so no environment-specific value lives in source.
+     ADD NEW ENVIRONMENT VARIABLE HERE: copy this folder, change the schema name, and register it
+     as a RootComponent (type 380) in Other/Solution.xml. -->
+<environmentvariabledefinition schemaname="cfs_NotificationRecipient">
+  <defaultvalue>ops-team@contoso.com</defaultvalue>
+  <displayname>Notification Recipient</displayname>
+  <environmentvariabledefinitionid>{63aefdd7-1577-5ec4-8176-2836a65d00f6}</environmentvariabledefinitionid>
+  <hint>Email address (or Teams user) the record-created flow notifies. Set per environment - never hardcode in the flow.</hint>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+  <description>Email address (or Teams user) the record-created flow notifies. Set per environment - never hardcode in the flow.</description>
+</environmentvariabledefinition>

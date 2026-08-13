@@ -1,0 +1,250 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "cfs_sharedcommondataserviceforapps_starter"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "cfs_sharedoffice365_starter"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "cfs_sharedapprovals_starter"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "cfs_NotificationRecipient (cfs_NotificationRecipient)": {
+          "type": "String",
+          "metadata": {
+            "schemaName": "cfs_NotificationRecipient",
+            "description": "Environment variable: mailbox that receives new-record notifications."
+          },
+          "defaultValue": ""
+        },
+        "cfs_ApprovalEnabled (cfs_ApprovalEnabled)": {
+          "type": "String",
+          "metadata": {
+            "schemaName": "cfs_ApprovalEnabled",
+            "description": "Environment variable: 'yes' to require approval. Overridden per environment at import."
+          },
+          "defaultValue": "no"
+        },
+        "cfs_ConfigProfile (cfs_ConfigProfile)": {
+          "type": "String",
+          "metadata": {
+            "schemaName": "cfs_ConfigProfile",
+            "description": "Environment variable: which configuration profile this environment uses."
+          },
+          "defaultValue": "Default"
+        }
+      },
+      "triggers": {
+        "When_a_record_is_created": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "cfs_record",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "metadata": {
+            "operationMetadataId": "1e6f0a2a-0001-4000-8000-000000000001"
+          }
+        }
+      },
+      "actions": {
+        "Read_workflow_configuration": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "description": "Behaviour lives in data: every toggle below is a cfs_appconfig row, so changing behaviour never means editing this flow.",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "cfs_appconfigs",
+              "$filter": "@concat('cfs_isactive eq true and cfs_configtype eq 473720202 and endswith(cfs_name, ''', parameters('cfs_ConfigProfile (cfs_ConfigProfile)'), ''')')",
+              "$select": "cfs_name,cfs_value"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "metadata": {
+            "operationMetadataId": "1e6f0a2a-0001-4000-8000-000000000002"
+          }
+        },
+        "Initialize_configuration_map": {
+          "runAfter": {
+            "Read_workflow_configuration": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "description": "Flattens the WorkflowToggle rows into a single object keyed by configuration key.",
+          "inputs": {
+            "variables": [
+              {
+                "name": "configMap",
+                "type": "object",
+                "value": "@json(concat('{', join(select(body('Read_workflow_configuration')?['value'], concat('\"', item()?['cfs_name'], '\": ', string(item()?['cfs_value']))), ','), '}'))"
+              }
+            ]
+          }
+        },
+        "Resolve_notification_recipient": {
+          "runAfter": {
+            "Initialize_configuration_map": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "description": "Configuration row wins over the environment variable, so admins can retarget notifications without a deployment.",
+          "inputs": {
+            "variables": [
+              {
+                "name": "notificationRecipient",
+                "type": "string",
+                "value": "@coalesce(variables('configMap')?[concat('Workflow.NotificationRecipient.', parameters('cfs_ConfigProfile (cfs_ConfigProfile)'))], parameters('cfs_NotificationRecipient (cfs_NotificationRecipient)'))"
+              }
+            ]
+          }
+        },
+        "Resolve_approval_toggle": {
+          "runAfter": {
+            "Resolve_notification_recipient": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "approvalEnabled",
+                "type": "boolean",
+                "value": "@equals(toLower(string(coalesce(variables('configMap')?[concat('Workflow.ApprovalEnabled.', parameters('cfs_ConfigProfile (cfs_ConfigProfile)'))], if(equals(toLower(parameters('cfs_ApprovalEnabled (cfs_ApprovalEnabled)')), 'yes'), 'true', 'false')))), 'true')"
+              }
+            ]
+          }
+        },
+        "Approval_required": {
+          "runAfter": {
+            "Resolve_approval_toggle": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "equals": [
+              "@variables('approvalEnabled')",
+              true
+            ]
+          },
+          "actions": {
+            "Start_and_wait_for_an_approval": {
+              "runAfter": {},
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                },
+                "parameters": {
+                  "approvalType": "Basic",
+                  "ApprovalCreationInput/title": "@concat('Approve record: ', triggerOutputs()?['body/cfs_name'])",
+                  "ApprovalCreationInput/assignedTo": "@variables('notificationRecipient')",
+                  "ApprovalCreationInput/details": "@concat('Created by ', triggerOutputs()?['body/_createdby_value'], '. Configuration profile: ', parameters('cfs_ConfigProfile (cfs_ConfigProfile)'), '.')"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_approval_outcome": {
+              "runAfter": {
+                "Start_and_wait_for_an_approval": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "description": "Status option values come from the cfs_recordstatus choice; 764100003 = Complete, 764100002 = Blocked.",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "cfs_records",
+                  "recordId": "@triggerOutputs()?['body/cfs_recordid']",
+                  "item/cfs_status": "@if(equals(outputs('Start_and_wait_for_an_approval')?['body/outcome'], 'Approve'), 473720003, 473720002)"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Notify_configured_recipient": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_office365",
+                    "operationId": "SendEmailV2",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                  },
+                  "parameters": {
+                    "emailMessage/To": "@variables('notificationRecipient')",
+                    "emailMessage/Subject": "@concat('New record: ', triggerOutputs()?['body/cfs_name'])",
+                    "emailMessage/Body": "<p>@{coalesce(variables('configMap')?['Workflow.NotificationBody'], 'A new record was created in the Configurable Starter app.')}</p>"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "1e6f0a2a-0001-4000-8000-000000000003"
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

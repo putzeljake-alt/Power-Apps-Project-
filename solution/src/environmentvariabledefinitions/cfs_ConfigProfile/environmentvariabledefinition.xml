@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Environment variable definition. Values are supplied per environment at import time
+     (pac solution import with a settings file) so no environment-specific value lives in source.
+     ADD NEW ENVIRONMENT VARIABLE HERE: copy this folder, change the schema name, and register it
+     as a RootComponent (type 380) in Other/Solution.xml. -->
+<environmentvariabledefinition schemaname="cfs_ConfigProfile">
+  <defaultvalue>Default</defaultvalue>
+  <displayname>Configuration Profile</displayname>
+  <environmentvariabledefinitionid>{52015d2d-c870-5014-8a18-07509887b00d}</environmentvariabledefinitionid>
+  <hint>Name of the configuration profile the app loads at start-up. Config rows whose key ends with this profile win.</hint>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+  <description>Name of the configuration profile the app loads at start-up. Config rows whose key ends with this profile win.</description>
+</environmentvariabledefinition>

@@ -1,0 +1,94 @@
+App As appinfo:
+    OnStart: |
+        =// Every field, view and workflow toggle comes from the cfs_appconfig (App Configuration)
+        // Dataverse table. OnStart loads the active rows once and projects them into globals the
+        // three screens bind to; no screen contains a hardcoded field list.
+        // ADD NEW STARTUP CONFIGURATION HERE: read another cfs_appconfig row (or environment
+        // variable) into a global below - never hardcode a value in a screen.
+        //
+        // Profile lets one environment carry several configuration sets (Default, HR, Sales...).
+        Set(
+            gblConfigProfile,
+            Coalesce(
+                Param("configProfile"),
+                LookUp('Environment Variable Values', 'Environment Variable Definition'.SchemaName = "cfs_ConfigProfile").Value,
+                "Default"
+            )
+        );
+        // 1. All active configuration rows. Rows are keyed "<Purpose>.<Profile>".
+        ClearCollect(
+            colAppConfig,
+            SortByColumns(
+                Filter('App Configurations', cfs_isactive = true),
+                "cfs_sequence",
+                SortOrder.Ascending
+            )
+        );
+        // 2. The FormSchema row is JSON and is handed straight to the Dynamic Form Renderer PCF.
+        Set(
+            gblFormSchemaJson,
+            Coalesce(
+                LookUp(colAppConfig, cfs_name = "FormSchema." & gblConfigProfile).cfs_value,
+                LookUp(
+                    colAppConfig,
+                    cfs_configtype = 'Configuration Type'.FormSchema && cfs_targettable = "cfs_record"
+                ).cfs_value,
+                "{}"
+            )
+        );
+        // Parsed copy of the same row so gallery/filter formulas share one source of truth.
+        Set(gblFormSchema, ParseJSON(gblFormSchemaJson));
+        ClearCollect(
+            colFieldConfig,
+            ForAll(
+                Table(gblFormSchema.fields) As item,
+                {
+                    LogicalName: Text(item.Value.logicalName),
+                    Label: Coalesce(Text(item.Value.label), Text(item.Value.logicalName)),
+                    FieldType: Coalesce(Text(item.Value.type), "text"),
+                    Visible: Coalesce(Boolean(item.Value.visible), true),
+                    Filterable: Coalesce(Boolean(item.Value.filterable), false),
+                    Sortable: Coalesce(Boolean(item.Value.sortable), false),
+                    Order: Coalesce(Value(item.Value.order), 0)
+                }
+            )
+        );
+        // 3. Every ViewDefinition row is a dashboard view the user can pick at runtime.
+        ClearCollect(
+            colViewConfig,
+            Filter(colAppConfig, cfs_configtype = 'Configuration Type'.ViewDefinition)
+        );
+        Set(gblSelectedView, First(colViewConfig));
+        // 4. Choice catalogue for choice/lookup fields, keyed by the schema's optionsKey.
+        Set(
+            gblOptionCatalogJson,
+            Coalesce(
+                LookUp(colAppConfig, cfs_configtype = 'Configuration Type'.OptionCatalog).cfs_value,
+                "{}"
+            )
+        );
+        // 5. Workflow behaviour is data: the app only reflects what the flow reads.
+        Set(
+            gblApprovalEnabled,
+            Coalesce(
+                LookUp('Environment Variable Values', 'Environment Variable Definition'.SchemaName = "cfs_ApprovalEnabled").Value = "yes",
+                LookUp(colAppConfig, cfs_name = "Workflow.ApprovalEnabled").cfs_value = "true",
+                false
+            )
+        );
+        Set(gblSelectedRecord, Blank());
+        Set(gblFormValuesJson, "{}")
+    StartScreen: =ListScreen
+    Formulas: |
+        =// Named formulas re-evaluate automatically, so screens never hold stale configuration.
+        VisibleFieldConfig = SortByColumns(Filter(colFieldConfig, Visible = true), "Order", SortOrder.Ascending);
+        FilterableFields = Filter(VisibleFieldConfig, Filterable = true);
+        SortableFields = Filter(VisibleFieldConfig, Sortable = true);
+        // Label overrides let an admin rename any caption without editing the app.
+        ConfigLabel(key: Text, fallback: Text): Text = Coalesce(
+            LookUp(
+                colAppConfig,
+                cfs_configtype = 'Configuration Type'.LabelOverride && cfs_name = key
+            ).cfs_value,
+            fallback
+        );

@@ -1,0 +1,14 @@
+{
+  "cfs_recordstatus": [
+    { "value": "New", "label": "New" },
+    { "value": "In Progress", "label": "In progress" },
+    { "value": "Blocked", "label": "Blocked" },
+    { "value": "Complete", "label": "Complete" }
+  ],
+  "cfs_recordpriority": [
+    { "value": "Low", "label": "Low" },
+    { "value": "Normal", "label": "Normal" },
+    { "value": "High", "label": "High" },
+    { "value": "Critical", "label": "Critical" }
+  ]
+}

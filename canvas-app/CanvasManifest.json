@@ -1,0 +1,55 @@
+{
+  "FormatVersion": "0.24",
+  "Properties": {
+    "Author": "ConfigurableStarter",
+    "Name": "Configurable Starter App",
+    "Id": "8f4f2c60-2e2a-4d0a-9d43-2f7a1c9f0001",
+    "FileID": "8f4f2c60-2e2a-4d0a-9d43-2f7a1c9f0002",
+    "DocumentLayoutWidth": 1366.0,
+    "DocumentLayoutHeight": 768.0,
+    "DocumentLayoutOrientation": "landscape",
+    "DocumentLayoutScaleToFit": true,
+    "DocumentLayoutMaintainAspectRatio": true,
+    "DocumentLayoutLockOrientation": false,
+    "DocumentAppType": "DesktopOrTablet",
+    "AppCreationSource": "AppFromScratch",
+    "AppDescription": "Configuration-driven data entry and dashboard starter template.",
+    "DefaultConnectedDataSourceMaxGetRowsCount": 500,
+    "InstrumentationKey": "",
+    "ContainsThirdPartyPcfControls": true,
+    "EnableInstrumentation": false,
+    "DocumentLayoutHostType": "Unknown",
+    "OriginatingVersion": "1.316",
+    "LibraryDependencies": "[]",
+    "AppPreviewFlagsKey": [
+      "delayloadscreens",
+      "componentauthoring",
+      "reliableconcurrent",
+      "projectionmapping",
+      "enableappembedding",
+      "usedisplaynamemetadata",
+      "useenumsaslookupvalues",
+      "usenonblockingonstartrule",
+      "enhanceddelegation",
+      "formuladataprefetch"
+    ],
+    "ErrorCount": 0,
+    "LocalConnectionReferences": "{}",
+    "LocalDatabaseReferences": "{}"
+  },
+  "Header": {
+    "DocVersion": "1.316",
+    "MinVersionToLoad": "1.316",
+    "MSAppStructureVersion": "2.0",
+    "LastSavedDateTimeUTC": "2026-01-01T00:00:00.0000000Z"
+  },
+  "PublishInfo": {
+    "AppName": "Configurable Starter App",
+    "BackgroundColor": "RGBA(0,120,212,1)"
+  },
+  "ScreenOrder": [
+    "FormScreen",
+    "ListScreen",
+    "DashboardScreen"
+  ]
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="cfs_recordstatus" localizedName="Record Status">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IsCustomizable>1</IsCustomizable>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <displaynames>
+    <displayname description="Record Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="Record Status choices for the starter template." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="473720000" ExternalValue="New">
+      <labels><label description="New" languagecode="1033" /></labels>
+      <Descriptions><Description description="New" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720001" ExternalValue="In Progress">
+      <labels><label description="In Progress" languagecode="1033" /></labels>
+      <Descriptions><Description description="In Progress" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720002" ExternalValue="Blocked">
+      <labels><label description="Blocked" languagecode="1033" /></labels>
+      <Descriptions><Description description="Blocked" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720003" ExternalValue="Complete">
+      <labels><label description="Complete" languagecode="1033" /></labels>
+      <Descriptions><Description description="Complete" languagecode="1033" /></Descriptions>
+    </option>
+  </options>
+</optionset>

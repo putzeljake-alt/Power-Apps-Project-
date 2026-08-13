@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp>
+  <AppVersion>2024-01-01T00:00:00Z</AppVersion>
+  <BackgroundColor>RGBA(0,120,212,1)</BackgroundColor>
+  <BypassConsent>0</BypassConsent>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CreatedByClientVersion>3.24011.0</CreatedByClientVersion>
+  <DisplayName>Configurable Starter App</DisplayName>
+  <Description>Configuration-driven data entry, list and dashboard screens.</Description>
+  <EmbeddedApp>0</EmbeddedApp>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <IsCustomizable>1</IsCustomizable>
+  <MinClientVersion>3.24011.0</MinClientVersion>
+  <Name>cfs_configurablestarterapp_e4f1a</Name>
+  <Status>Ready</Status>
+</CanvasApp>

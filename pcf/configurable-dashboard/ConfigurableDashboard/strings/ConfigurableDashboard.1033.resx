@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Display names shown to makers in the property pane. ADD NEW PROPERTY LABEL HERE. -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+ 62|  <data name="ConfigurableDashboard_Display" xml:space="preserve">
+    <value>Configurable Dashboard</value>
+  </data>
+  <data name="ConfigurableDashboard_Desc" xml:space="preserve">
+    <value>Renders a dataset as a chart described by a JSON view definition stored in the App Configuration table.</value>
+  </data>
+  <data name="Records_Display" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="Records_Desc" xml:space="preserve">
+    <value>Rows to visualise.</value>
+  </data>
+  <data name="ViewJson_Display" xml:space="preserve">
+    <value>View definition (JSON)</value>
+  </data>
+  <data name="ViewJson_Desc" xml:space="preserve">
+    <value>ViewDefinition JSON: chart type, grouping, aggregation, filters, sorting.</value>
+  </data>
+  <data name="Title_Display" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc" xml:space="preserve">
+    <value>Heading shown above the chart. Falls back to the view definition name.</value>
+  </data>
+  <data name="ChartHeight_Display" xml:space="preserve">
+    <value>Chart height</value>
+  </data>
+  <data name="ChartHeight_Desc" xml:space="preserve">
+    <value>Plot height in pixels. Defaults to 260.</value>
+  </data>
+  <data name="Palette_Display" xml:space="preserve">
+    <value>Palette override</value>
+  </data>
+  <data name="Palette_Desc" xml:space="preserve">
+    <value>Comma separated CSS colours; overrides the palette in the view definition.</value>
+  </data>
+  <data name="ShowEmptyState_Display" xml:space="preserve">
+    <value>Show empty state</value>
+  </data>
+  <data name="ShowEmptyState_Desc" xml:space="preserve">
+    <value>Shows an informational message when no rows match the view.</value>
+  </data>
+  <data name="SelectedGroup_Display" xml:space="preserve">
+    <value>Selected group</value>
+  </data>
+  <data name="SelectedGroup_Desc" xml:space="preserve">
+    <value>Group key of the clicked data point; empty when the selection is cleared.</value>
+  </data>
+  <data name="AggregatedJson_Display" xml:space="preserve">
+    <value>Aggregated data (JSON)</value>
+  </data>
+  <data name="AggregatedJson_Desc" xml:space="preserve">
+    <value>Array of { key, label, value, count, recordIds } for the rendered points.</value>
+  </data>
+  <data name="ConfigError_Display" xml:space="preserve">
+    <value>Configuration error</value>
+  </data>
+  <data name="ConfigError_Desc" xml:space="preserve">
+    <value>Non-empty when the supplied view definition is malformed.</value>
+  </data>
+</root>

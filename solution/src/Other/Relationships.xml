@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Table relationships. ADD NEW LOOKUP RELATIONSHIP HERE - one EntityRelationship per lookup column. -->
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="cfs_referencedata_cfs_record_referencedata">
+    <EntityRelationshipType>OneToMany</EntityRelationshipType>
+    <IsCustomizable>1</IsCustomizable>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FirstEntityName>cfs_referencedata</FirstEntityName>
+    <SecondEntityName>cfs_record</SecondEntityName>
+    <RelationshipDescription>
+      <Descriptions>
+        <Description description="Extensible category lookup from Record to Reference Data." languagecode="1033" />
+      </Descriptions>
+    </RelationshipDescription>
+    <EntityRelationshipRoles>
+      <EntityRelationshipRole>
+        <NavPaneDisplayOption>UseCollectionName</NavPaneDisplayOption>
+        <NavPaneArea>Details</NavPaneArea>
+        <NavPaneOrder>10000</NavPaneOrder>
+        <NavigationPropertyName>cfs_referencedata_cfs_record_referencedata</NavigationPropertyName>
+      </EntityRelationshipRole>
+    </EntityRelationshipRoles>
+    <CascadeLinks>
+      <CascadeAssign>NoCascade</CascadeAssign>
+      <CascadeDelete>RemoveLink</CascadeDelete>
+      <CascadeReparent>NoCascade</CascadeReparent>
+      <CascadeShare>NoCascade</CascadeShare>
+      <CascadeUnshare>NoCascade</CascadeUnshare>
+      <CascadeMerge>NoCascade</CascadeMerge>
+      <CascadeRollupView>NoCascade</CascadeRollupView>
+    </CascadeLinks>
+    <IsValidForAdvancedFind>1</IsValidForAdvancedFind>
+    <ReferencingAttributeName>cfs_referencedataid</ReferencingAttributeName>
+    <IsHierarchical>0</IsHierarchical>
+    <RelationshipBehavior>1</RelationshipBehavior>
+  </EntityRelationship>
+</EntityRelationships>

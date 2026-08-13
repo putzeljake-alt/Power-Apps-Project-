@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "targetTable": "cfs_record",
+  "columnsPerRow": 2,
+  "fields": [
+    {
+      "logicalName": "cfs_name",
+      "label": "Title",
+      "type": "text",
+      "required": true,
+      "order": 10,
+      "maxLength": 200,
+      "filterable": true,
+      "sortable": true,
+      "placeholder": "Short description of the request"
+    },
+    {
+      "logicalName": "cfs_description",
+      "label": "Details",
+      "type": "multiline",
+      "order": 20,
+      "columnSpan": 2,
+      "maxLength": 4000
+    },
+    {
+      "logicalName": "cfs_status",
+      "label": "Status",
+      "type": "choice",
+      "order": 30,
+      "optionsKey": "cfs_recordstatus",
+      "filterable": true,
+      "sortable": true
+    },
+    {
+      "logicalName": "cfs_priority",
+      "label": "Priority",
+      "type": "choice",
+      "order": 40,
+      "optionsKey": "cfs_recordpriority",
+      "filterable": true
+    },
+    {
+      "logicalName": "cfs_amount",
+      "label": "Amount",
+      "type": "currency",
+      "order": 50,
+      "min": 0,
+      "sortable": true
+    },
+    {
+      "logicalName": "cfs_duedate",
+      "label": "Due date",
+      "type": "date",
+      "order": 60,
+      "sortable": true
+    },
+    {
+      "logicalName": "cfs_isflagged",
+      "label": "Needs attention",
+      "type": "boolean",
+      "order": 70
+    },
+    {
+      "logicalName": "cfs_externalid",
+      "label": "External reference",
+      "type": "text",
+      "order": 80,
+      "visible": false,
+      "filterable": true,
+      "helpText": "Identifier in the upstream system of record."
+    }
+  ]
+}

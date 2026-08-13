@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="cfs_recordpriority" localizedName="Record Priority">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IsCustomizable>1</IsCustomizable>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <displaynames>
+    <displayname description="Record Priority" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="Record Priority choices for the starter template." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="473720100" ExternalValue="Low">
+      <labels><label description="Low" languagecode="1033" /></labels>
+      <Descriptions><Description description="Low" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720101" ExternalValue="Medium">
+      <labels><label description="Medium" languagecode="1033" /></labels>
+      <Descriptions><Description description="Medium" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720102" ExternalValue="High">
+      <labels><label description="High" languagecode="1033" /></labels>
+      <Descriptions><Description description="High" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720103" ExternalValue="Critical">
+      <labels><label description="Critical" languagecode="1033" /></labels>
+      <Descriptions><Description description="Critical" languagecode="1033" /></Descriptions>
+    </option>
+  </options>
+</optionset>

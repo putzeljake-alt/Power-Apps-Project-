@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <!--
+    Dynamic Form Renderer.
+
+    Every customization surface of this control is a manifest property, so a maker can reconfigure the
+    rendered form from the canvas app (or a model-driven form) without touching TypeScript.
+
+    ADD NEW INPUT PROPERTY HERE:
+      1. add a <property ... usage="input" /> node below,
+      2. run `npm run refreshTypes` to regenerate generated/ManifestTypes.d.ts,
+      3. read it in index.ts (updateView) and pass it into the React props.
+  -->
+  <control namespace="ConfigurableStarter" constructor="DynamicFormRenderer" version="1.0.0"
+           display-name-key="DynamicFormRenderer_Display" description-key="DynamicFormRenderer_Desc"
+           control-type="virtual">
+    <external-service-usage enabled="false">
+    </external-service-usage>
+
+    <!-- Bound/primary property: the JSON object of field values. Read by the app after every edit and
+         written back when an existing record is loaded for editing. -->
+    <property name="valuesJson" display-name-key="ValuesJson_Display" description-key="ValuesJson_Desc"
+              of-type="Multiple" usage="bound" required="false" />
+
+    <!-- The form schema, normally the cfs_value of a Configuration row of type FormSchema. -->
+    <property name="schemaJson" display-name-key="SchemaJson_Display" description-key="SchemaJson_Desc"
+              of-type="Multiple" usage="input" required="true" />
+
+    <!-- Optional label/visibility overrides, merged on top of the schema (LabelOverride config rows). -->
+    <property name="overridesJson" display-name-key="OverridesJson_Display" description-key="OverridesJson_Desc"
+              of-type="Multiple" usage="input" required="false" />
+
+    <!-- Optional per-field choice options: { "cfs_status": [{ "value": 1, "label": "In Progress" }] }.
+         Lets a maker feed Dataverse choice / lookup values in from Power Fx. -->
+    <property name="optionsJson" display-name-key="OptionsJson_Display" description-key="OptionsJson_Desc"
+              of-type="Multiple" usage="input" required="false" />
+
+    <property name="columnsPerRow" display-name-key="ColumnsPerRow_Display" description-key="ColumnsPerRow_Desc"
+              of-type="Whole.None" usage="input" required="false" />
+
+    <property name="readOnlyMode" display-name-key="ReadOnlyMode_Display" description-key="ReadOnlyMode_Desc"
+              of-type="TwoOptions" usage="input" required="false" />
+
+    <property name="showValidationSummary" display-name-key="ShowValidationSummary_Display"
+              description-key="ShowValidationSummary_Desc" of-type="TwoOptions" usage="input" required="false" />
+
+    <!-- Outputs consumed by the canvas app: submit gating and error surfacing. -->
+    <property name="isValid" display-name-key="IsValid_Display" description-key="IsValid_Desc"
+              of-type="TwoOptions" usage="output" required="false" />
+    <property name="validationErrorsJson" display-name-key="ValidationErrors_Display"
+              description-key="ValidationErrors_Desc" of-type="Multiple" usage="output" required="false" />
+    <property name="configError" display-name-key="ConfigError_Display" description-key="ConfigError_Desc"
+              of-type="Multiple" usage="output" required="false" />
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/DynamicFormRenderer.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

@@ -1,0 +1,17 @@
+{
+    "extends": "./node_modules/pcf-scripts/tsconfig_base.json",
+    "compilerOptions": {
+        "typeRoots": ["node_modules/@types"],
+        // TypeScript strict mode is a quality bar for this template: keep these on.
+        "strict": true,
+        "noImplicitAny": true,
+        "strictNullChecks": true,
+        "noUnusedLocals": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "exactOptionalPropertyTypes": false,
+        "jsx": "react"
+    },
+    "include": ["ConfigurableDashboard/**/*"],
+    "exclude": ["node_modules", "out"]
+}

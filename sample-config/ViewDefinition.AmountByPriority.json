@@ -1,0 +1,15 @@
+{
+  "name": "Committed amount by priority",
+  "chartType": "bar",
+  "groupBy": "cfs_priority",
+  "aggregate": {
+    "op": "sum",
+    "field": "cfs_amount"
+  },
+  "sort": {
+    "by": "value",
+    "direction": "desc"
+  },
+  "palette": ["#0078d4", "#2b88d8", "#71afe5", "#c7e0f4"],
+  "showValues": true
+}

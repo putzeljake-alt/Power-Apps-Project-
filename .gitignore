@@ -1,0 +1,9 @@
+node_modules/
+out/
+bin/
+obj/
+*.msapp
+# Cloud flow definition is authored in /flows and copied into the solution at build time.
+solution/src/Workflows/
+.vscode/
+*.log

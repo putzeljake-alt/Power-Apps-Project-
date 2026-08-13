@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <!--
+    Configurable Dashboard.
+
+    Takes a dataset plus a JSON view definition (chart type, grouping, aggregation, filters) and
+    renders it. Chart behaviour is data, not code.
+
+    ADD NEW INPUT PROPERTY HERE: add a <property ... usage="input" /> node, run
+    `npm run refreshTypes`, then read it in index.ts.
+  -->
+  <control namespace="ConfigurableStarter" constructor="ConfigurableDashboard" version="1.0.0"
+           display-name-key="ConfigurableDashboard_Display" description-key="ConfigurableDashboard_Desc"
+           control-type="virtual">
+    <external-service-usage enabled="false">
+    </external-service-usage>
+
+    <!-- The rows to visualise. In the canvas app this is bound to the Records table (or a filtered
+         collection); in a model-driven app it is bound to a view. -->
+    <data-set name="records" display-name-key="Records_Display" description-key="Records_Desc" />
+
+    <!-- View definition JSON, normally the cfs_value of a Configuration row of type ViewDefinition. -->
+    <property name="viewJson" display-name-key="ViewJson_Display" description-key="ViewJson_Desc"
+              of-type="Multiple" usage="input" required="true" />
+
+    <property name="title" display-name-key="Title_Display" description-key="Title_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
+    <property name="chartHeight" display-name-key="ChartHeight_Display" description-key="ChartHeight_Desc"
+              of-type="Whole.None" usage="input" required="false" />
+
+    <!-- Comma separated hex colours; overrides the palette in the view definition. -->
+    <property name="paletteOverride" display-name-key="Palette_Display" description-key="Palette_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
+    <property name="showEmptyState" display-name-key="ShowEmptyState_Display" description-key="ShowEmptyState_Desc"
+              of-type="TwoOptions" usage="input" required="false" />
+
+    <!-- Outputs: let the canvas app react to a click (cross-filtering) and surface config problems. -->
+    <property name="selectedGroup" display-name-key="SelectedGroup_Display" description-key="SelectedGroup_Desc"
+              of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="aggregatedJson" display-name-key="AggregatedJson_Display" description-key="AggregatedJson_Desc"
+              of-type="Multiple" usage="output" required="false" />
+    <property name="configError" display-name-key="ConfigError_Display" description-key="ConfigError_Desc"
+              of-type="Multiple" usage="output" required="false" />
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/ConfigurableDashboard.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

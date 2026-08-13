@@ -1,0 +1,129 @@
+ListScreen As screen:
+    Fill: =RGBA(250, 250, 250, 1)
+    OnVisible: |
+        =// Gallery of Records with user-selectable filter column, filter value and sort column.
+        // Both pickers come from configuration (FilterableFields / SortableFields), so a column
+        // becomes filterable/sortable purely by editing the FormSchema configuration row.
+        Set(gblFilterField, First(FilterableFields).LogicalName);
+        Set(gblSortField, First(SortableFields).LogicalName);
+        Set(gblSortDescending, false)
+    ListHeaderLabel As label:
+        Text: =ConfigLabel("Label.ListTitle", "Records")
+        X: =0
+        Y: =0
+        Width: =Parent.Width
+        Height: =64
+        Size: =20
+        FontWeight: =FontWeight.Semibold
+        Fill: =RGBA(0, 120, 212, 1)
+        Color: =RGBA(255, 255, 255, 1)
+        PaddingLeft: =24
+    FilterFieldDropdown As dropdown:
+        Items: =FilterableFields
+        Value: ="Label"
+        OnChange: =Set(gblFilterField, Self.Selected.LogicalName)
+        X: =24
+        Y: =84
+        Width: =240
+        Height: =40
+        Tooltip: =ConfigLabel("Label.FilterField", "Filter column")
+    FilterValueInput As text:
+        HintText: =ConfigLabel("Label.FilterValue", "Filter value")
+        X: =288
+        Y: =84
+        Width: =280
+        Height: =40
+    SortFieldDropdown As dropdown:
+        Items: =SortableFields
+        Value: ="Label"
+        OnChange: =Set(gblSortField, Self.Selected.LogicalName)
+        X: =592
+        Y: =84
+        Width: =240
+        Height: =40
+        Tooltip: =ConfigLabel("Label.SortField", "Sort column")
+    SortDirectionButton As button:
+        Text: =If(gblSortDescending, "Descending", "Ascending")
+        OnSelect: =Set(gblSortDescending, !gblSortDescending)
+        X: =856
+        Y: =84
+        Width: =160
+        Height: =40
+    NewRecordButton As button:
+        Text: =ConfigLabel("Label.NewRecord", "New record")
+        OnSelect: |
+            =Set(gblSelectedRecord, Blank());
+            Set(gblFormValuesJson, "{}");
+            Navigate(FormScreen, ScreenTransition.Cover)
+        X: =1040
+        Y: =84
+        Width: =160
+        Height: =40
+    DashboardButton As button:
+        Text: =ConfigLabel("Label.Dashboard", "Dashboard")
+        OnSelect: =Navigate(DashboardScreen, ScreenTransition.Fade)
+        X: =1216
+        Y: =84
+        Width: =126
+        Height: =40
+    RecordGallery As gallery.galleryVertical:
+        Items: |
+            =SortByColumns(
+                Filter(
+                    Records,
+                    IsBlank(FilterValueInput.Text)
+                        || StartsWith(
+                            Switch(
+                                gblFilterField,
+                                "cfs_name", cfs_name,
+                                "cfs_externalid", cfs_externalid,
+                                // ADD NEW FILTERABLE COLUMN HERE (delegable text columns only);
+                                // everything else falls back to the record title.
+                                cfs_name
+                            ),
+                            FilterValueInput.Text
+                        )
+                ),
+                gblSortField,
+                If(gblSortDescending, SortOrder.Descending, SortOrder.Ascending)
+            )
+        X: =24
+        Y: =144
+        Width: =700
+        Height: =Parent.Height - 168
+        TemplateSize: =88
+        OnSelect: |
+            =Set(gblSelectedRecord, ThisItem);
+            Navigate(FormScreen, ScreenTransition.Cover)
+        TitleLabel As label:
+            Text: =ThisItem.cfs_name
+            X: =12
+            Y: =8
+            Width: =Parent.TemplateWidth - 24
+            Height: =32
+            Size: =14
+            FontWeight: =FontWeight.Semibold
+        SubtitleLabel As label:
+            Text: |
+                =// Shows the second visible configured field, whatever it happens to be.
+                Concatenate(
+                    Index(VisibleFieldConfig, 2).Label,
+                    ": ",
+                    Text(
+                        Switch(
+                            Index(VisibleFieldConfig, 2).LogicalName,
+                            "cfs_description", ThisItem.cfs_description,
+                            "cfs_amount", Text(ThisItem.cfs_amount),
+                            "cfs_duedate", Text(ThisItem.cfs_duedate),
+                            "cfs_status", Text(ThisItem.cfs_status),
+                            "cfs_priority", Text(ThisItem.cfs_priority),
+                            ""
+                        )
+                    )
+                )
+            X: =12
+            Y: =44
+            Width: =Parent.TemplateWidth - 24
+            Height: =28
+            Size: =11
+            Color: =RGBA(96, 94, 92, 1)

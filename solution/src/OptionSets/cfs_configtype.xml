@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="cfs_configtype" localizedName="Configuration Type">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IsCustomizable>1</IsCustomizable>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <displaynames>
+    <displayname description="Configuration Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="Configuration Type choices for the starter template." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="473720200" ExternalValue="FormSchema">
+      <labels><label description="FormSchema" languagecode="1033" /></labels>
+      <Descriptions><Description description="FormSchema" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720201" ExternalValue="ViewDefinition">
+      <labels><label description="ViewDefinition" languagecode="1033" /></labels>
+      <Descriptions><Description description="ViewDefinition" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720202" ExternalValue="WorkflowToggle">
+      <labels><label description="WorkflowToggle" languagecode="1033" /></labels>
+      <Descriptions><Description description="WorkflowToggle" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720203" ExternalValue="LabelOverride">
+      <labels><label description="LabelOverride" languagecode="1033" /></labels>
+      <Descriptions><Description description="LabelOverride" languagecode="1033" /></Descriptions>
+    </option>
+    <option value="473720204" ExternalValue="OptionCatalog">
+      <labels><label description="OptionCatalog" languagecode="1033" /></labels>
+      <Descriptions><Description description="OptionCatalog" languagecode="1033" /></Descriptions>
+    </option>
+  </options>
+</optionset>
