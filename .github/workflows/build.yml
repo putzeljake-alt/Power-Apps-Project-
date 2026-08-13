@@ -28,6 +28,10 @@ jobs:
       - name: Install PCF dependencies
         run: npm run install:all
 
+      # generated/ManifestTypes.d.ts is generated, not committed; lint needs it first.
+      - name: Generate manifest types
+        run: npm run refreshTypes
+
       - name: Lint PCF controls
         run: npm run lint
 

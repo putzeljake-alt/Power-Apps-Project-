@@ -5,6 +5,7 @@
   "description": "Configuration-driven Power Apps starter template: Dataverse solution, unpacked canvas app, two PCF controls and a data-driven cloud flow.",
   "scripts": {
     "install:all": "npm --prefix pcf/dynamic-form ci && npm --prefix pcf/configurable-dashboard ci",
+    "refreshTypes": "npm --prefix pcf/dynamic-form run refreshTypes && npm --prefix pcf/configurable-dashboard run refreshTypes",
     "build:pcf": "npm --prefix pcf/dynamic-form run build && npm --prefix pcf/configurable-dashboard run build",
     "lint": "npm --prefix pcf/dynamic-form run lint && npm --prefix pcf/configurable-dashboard run lint",
     "canvas:pack": "node tools/build.js canvas:pack",
