@@ -1,4 +1,5 @@
 {
+  "version": 1,
   "name": "Open records by status",
   "chartType": "column",
   "groupBy": "cfs_status",

@@ -27,7 +27,8 @@ export class DynamicFormRenderer implements ComponentFramework.ReactControl<IInp
   private notifyOutputChanged!: () => void;
   private values: FormValues = {};
   private validationErrors: ValidationError[] = [];
-  private configErrors: string[] = [];
+  private schemaErrors: string[] = [];
+  private optionErrors: string[] = [];
   /** Serialised schema of the last render, used to detect config changes without re-parsing. */
   private lastSchemaJson: string | undefined;
   private lastOverridesJson: string | undefined;
@@ -51,11 +52,11 @@ export class DynamicFormRenderer implements ComponentFramework.ReactControl<IInp
     if (schemaJson !== this.lastSchemaJson || overridesJson !== this.lastOverridesJson) {
       this.lastSchemaJson = schemaJson;
       this.lastOverridesJson = overridesJson;
-      this.configErrors = [];
+      this.schemaErrors = [];
       const schemaResult = parseFormSchema(schemaJson);
       const overridesResult = parseOverrides(overridesJson);
-      if (!schemaResult.ok) this.configErrors.push(...schemaResult.errors);
-      if (!overridesResult.ok) this.configErrors.push(...overridesResult.errors);
+      if (!schemaResult.ok) this.schemaErrors.push(...schemaResult.errors);
+      if (!overridesResult.ok) this.schemaErrors.push(...overridesResult.errors);
       if (schemaResult.ok && overridesResult.ok) {
         this.overrides = overridesResult.value;
         this.schema = applyOverrides(schemaResult.value, this.overrides);
@@ -67,16 +68,19 @@ export class DynamicFormRenderer implements ComponentFramework.ReactControl<IInp
       this.notifyOutputChanged();
     }
 
+    // Recomputed on every render so a corrected option catalog clears its own error state.
     const optionsResult = parseOptionCatalog(optionsJson);
     if (optionsResult.ok) {
       this.optionCatalog = optionsResult.value;
-    } else if (!this.configErrors.some((error) => error.startsWith("Options"))) {
-      this.configErrors = [...this.configErrors, ...optionsResult.errors];
+      this.optionErrors = [];
+    } else {
+      this.optionErrors = optionsResult.errors;
     }
+    const configErrors = [...this.schemaErrors, ...this.optionErrors];
 
     return React.createElement(DynamicForm, {
       schema: this.schema,
-      configErrors: this.configErrors,
+      configErrors,
       values: this.values,
       optionCatalog: this.optionCatalog,
       columnsPerRow: context.parameters.columnsPerRow.raw ?? 1,
@@ -93,10 +97,14 @@ export class DynamicFormRenderer implements ComponentFramework.ReactControl<IInp
   public getOutputs(): IOutputs {
     return {
       valuesJson: JSON.stringify(this.values),
-      isValid: this.configErrors.length === 0 && this.validationErrors.length === 0,
+      isValid: !this.hasConfigError() && this.validationErrors.length === 0,
       validationErrorsJson: JSON.stringify(this.validationErrors),
-      configError: this.configErrors.join(" "),
+      configError: [...this.schemaErrors, ...this.optionErrors].join(" "),
     };
+  }
+
+  private hasConfigError(): boolean {
+    return this.schemaErrors.length > 0 || this.optionErrors.length > 0;
   }
 
   public destroy(): void {

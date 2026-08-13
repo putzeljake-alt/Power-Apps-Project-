@@ -63,6 +63,7 @@ Dashboard screen's view picker automatically. Schema (parsed by
 
 ```json
 {
+  "version": 1,
   "name": "Committed amount by priority",
   "chartType": "bar",
   "groupBy": "cfs_priority",
