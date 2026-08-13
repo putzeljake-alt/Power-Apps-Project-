@@ -39,6 +39,12 @@ subprocess.run(['xclip','-selection','clipboard'],input=json.dumps(d,separators=
 
 Then click the input, `ctrl+a`, `ctrl+v`. Values apply on change — no rebuild.
 
+After editing control source, `pcf-scripts start watch` rebuilds
+`out/controls/<Control>/bundle.js` automatically, but the browser still runs the
+old bundle — hard-reload the harness tab (`ctrl+shift+r`). The harness persists
+property values and the loaded dataset across reloads, so re-seeding is usually
+unnecessary.
+
 ## Harness defaults that make controls look broken
 
 - Every `Multiple`/text input defaults to the literal string `val`, which makes
@@ -54,14 +60,15 @@ Then click the input, `ctrl+a`, `ctrl+v`. Values apply on change — no rebuild.
 
 ## Known runtime gotchas (may still be present)
 
-- `sample-config/ViewDefinition.*.json` omit the `version` key, but
-  `schema/viewDefinition.ts` requires `"version": 1`, so the shipped samples are
-  rejected out of the box with "version is required and must be a number.".
-  For runtime testing, inject `"version":1` into the payload before pasting.
-- `DynamicFormRenderer/index.ts` only resets `configErrors` when `schemaJson` or
-  `overridesJson` changes, so a fixed `optionsJson` can leave a stale
-  "Options are not valid JSON" error on screen. Workaround: make any change to
-  `overridesJson` (e.g. append a space) to force a re-parse.
+- `schema/viewDefinition.ts` requires `"version": 1`. The shipped
+  `sample-config/ViewDefinition.*.json` were missing it (fixed on
+  branch `devin/1786658017-harness-fixes`); if a view is rejected with
+  "version is required and must be a number.", add `"version":1`.
+- `DynamicFormRenderer/index.ts` used to reset `configErrors` only when
+  `schemaJson`/`overridesJson` changed, so a fixed `optionsJson` left a stale
+  "Options are not valid JSON" error. Now split into `schemaErrors` /
+  `optionErrors` (recomputed each `updateView`). If a stale error ever
+  reappears, touching `overridesJson` (append a space) forces a re-parse.
 - HTML `<input type="date">` segmented entry in the harness is flaky via
   synthetic keystrokes (years land as `0002`). Prefer setting date values via
   the bound `valuesJson` input rather than typing into the date field.
